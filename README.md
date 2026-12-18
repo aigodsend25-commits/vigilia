@@ -6,6 +6,8 @@ Uma leitura do Apocalipse para a vida de hoje, com mapa dos 22 capítulos. Após
 
 O portal funciona no GitHub Pages. São três cenas com reprodução automática, navegação por toque e teclado, trilha orquestral com controle de som, iluminação interativa e relâmpagos atmosféricos, além de livro em Three.js. Para ver a versão estática, basta abrir o site com movimento reduzido ou JavaScript desativado.
 
-A compra e a leitura são externas. O site público contém somente a vitrine e os [créditos](CREDITOS.md).
+Na terceira cena, toque na capa ou em **Ler um trecho** para ler uma prévia adaptada de “O preço de comprar pão”, sobre Apocalipse 13. A trilha e as cenas aguardam enquanto você lê. Feche a prévia com Esc, pelo botão ou tocando fora da página.
+
+A compra e a leitura integral acontecem na Cakto. Consulte os [créditos](CREDITOS.md) da vitrine.
 
 A orquestra começa com volume gradual nos navegadores que permitem áudio automático. Nos demais, selecione **Ativar som**. A opção de silenciar é preservada durante a sessão. A prévia do link usa [uma composição panorâmica](midia/vigilia-rio.jpg) preparada para recorte central.

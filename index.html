@@ -29,10 +29,12 @@
   <link rel="icon" href="midia/marca.svg">
   <link rel="preload" as="image" href="midia/ceu.webp" fetchpriority="high">
   <link rel="preload" as="image" href="midia/trombeta.webp" fetchpriority="low">
-  <link rel="stylesheet" href="estilo.css?v=20261217d">
-  <script defer src="clima.js?v=20261217d"></script>
-  <script defer src="vigilia.js?v=20261217d"></script>
-  <script defer src="cena.js?v=20261217d"></script>
+  <link rel="preload" href="midia/romana.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="midia/italico.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="estilo.css?v=20261218b">
+  <script defer src="clima.js?v=20261218b"></script>
+  <script defer src="vigilia.js?v=20261218b"></script>
+  <script defer src="cena.js?v=20261218b"></script>
   <noscript><style>#portal{display:none}</style></noscript>
 </head>
 <body>
@@ -51,61 +53,92 @@
     <div class="atmosfera"><div class="nevoa"></div><div class="raio"></div><div class="claridade"></div></div>
     <div class="brilho"></div>
     <div class="aureola"><svg class="orbe" viewBox="-300 -300 600 600"></svg></div><div class="chao"></div>
-    <div class="livro"><div class="substituto"><img src="midia/capa.jpg" alt=""></div></div>
+    <div class="livro"><div class="substituto"><img width="1000" height="1590" alt="" decoding="async" data-capa="midia/capa.jpg"></div></div>
     <canvas id="gl"></canvas>
   </div>
+  <button id="atalho">Ir direto ao guia</button>
+  <div id="anunciar" role="status" class="sr"></div>
   <header>
-    <button id="marca" aria-label="Vigília, voltar à abertura"><img src="midia/marca.svg" alt=""><span>Vigília</span></button>
+    <button id="marca" aria-label="Vigília, voltar à abertura"><img width="64" height="64" src="midia/marca.svg" alt=""><span>Vigília</span></button>
     <div class="topo">
       <a class="aluno" href="https://aluno.cakto.com.br/app/area/guia-do-futuro-vigilia" rel="noreferrer" aria-label="Já comprei, acessar minha leitura na Cakto"><svg aria-hidden="true"><use href="#paginas"/></svg>Já comprei</a>
       <a class="comprar-topo" rel="noreferrer" aria-label="Comprar o Guia do Futuro por R$ 19,90 na Cakto" href="https://pay.cakto.com.br/kdhs3bj_1493444">Comprar <svg aria-hidden="true"><use href="#externo"/></svg></a>
       <button id="som" title="Trilha orquestral" aria-pressed="false" aria-label="Ativar som">
         <span class="ondas" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="nome-som">Ativar som</span>
       </button>
-      <button id="partilhar" aria-label="Compartilhar" title="Compartilhar"><svg><use href="#share"/></svg></button>
+      <button id="partilhar" aria-label="Compartilhar" title="Compartilhar"><svg aria-hidden="true"><use href="#share"/></svg></button>
     </div>
   </header>
   <section class="entrada cena" aria-labelledby="titulo">
     <div class="legenda">Guia do Futuro</div>
     <h1 id="titulo">Você vai<br><em>morrer?</em></h1>
     <p class="pergunta">E Jesus conhece você?</p>
-    <div class="continuar"><button class="btn" id="seguir">Conhecer o guia <svg><use href="#arrow"/></svg></button></div>
+    <div class="continuar"><button class="btn" id="seguir">Conhecer o guia <svg aria-hidden="true"><use href="#arrow"/></svg></button></div>
   </section>
   <section class="sinais cena" aria-labelledby="chamado" inert>
     <div class="legenda">Apocalipse 6, 8 e 16</div>
     <h2 id="chamado">Por que soam<br><em>as trombetas?</em></h2>
     <p>Guerras, terremotos, pragas. O que João viu? E se o aviso fosse para você?</p>
-    <div class="continuar"><button class="btn" id="ir">Conhecer o guia <svg><use href="#arrow"/></svg></button></div>
+    <div class="continuar"><button class="btn" id="ir">Conhecer o guia <svg aria-hidden="true"><use href="#arrow"/></svg></button></div>
   </section>
   <section class="oferta cena" aria-labelledby="produto" inert>
     <div class="legenda">Apocalipse 1 a 22</div>
-    <h2 id="produto">Guia do <em>Futuro</em></h2>
+    <h2 id="produto" tabindex="-1">Guia do <em>Futuro</em></h2>
     <p class="chamada">O que Jesus disse sobre o fim dos tempos?</p>
-    <p class="descricao">Descubra os 22 capítulos do Apocalipse com um mapa de leitura, cenas recontadas em linguagem simples e perguntas para o seu dia a dia.</p>
+    <p class="descricao">Dos sete selos à Nova Jerusalém, acompanhe os 22 capítulos do Apocalipse com um mapa de leitura, cenas em linguagem simples e perguntas para o dia a dia.</p>
     <div class="compra">
 
       <a class="btn comprar" href="https://pay.cakto.com.br/kdhs3bj_1493444" rel="noreferrer" aria-describedby="acesso"><svg aria-hidden="true"><use href="#lock"/></svg><span>Comprar por R$ 19,90</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
-      <p class="acesso" id="acesso">Pagamento único. Após a aprovação, a Cakto envia o acesso à leitura online para o e-mail da compra.</p>
+      <p class="acesso" id="acesso">Pagamento único. Após a aprovação, a Cakto envia o acesso à leitura online por e-mail.</p>
     </div>
     <nav class="redes" aria-label="Redes oficiais do Vigília">
       <a href="https://www.instagram.com/vigiliadofuturo/" target="_blank" rel="noopener noreferrer">Instagram <span aria-hidden="true">↗</span></a>
       <a href="https://www.tiktok.com/@apocalipsevigilia" target="_blank" rel="noopener noreferrer">TikTok <span aria-hidden="true">↗</span></a>
     </nav>
   </section>
+  <button id="ler" aria-haspopup="dialog" aria-controls="previa" aria-label="Ler um trecho do guia sobre a marca da besta, Apocalipse 13" hidden>
+    <span><svg aria-hidden="true"><use href="#paginas"/></svg>Ler um trecho</span>
+  </button>
   <footer>
     <div class="trilho" role="group" aria-label="Navegação">
-      <button id="pausar" class="circulo" aria-label="Pausar animação" title="Pausar animação"><svg><use href="#pause"/></svg></button>
+      <button id="pausar" class="circulo" aria-label="Pausar animação" title="Pausar animação"><svg aria-hidden="true"><use href="#pause"/></svg></button>
       <button class="indice" data-ir="0" aria-label="Abertura" aria-current="step"><span>01</span></button>
       <div class="tempo"><i></i></div>
       <button class="indice" data-ir="2" aria-label="Cena 2, as trombetas"><span>02</span></button>
       <div class="tempo segunda"><i></i></div>
       <button class="indice" data-ir="1" aria-label="Cena 3, guia e compra"><span>03</span></button>
     </div>
-    <button id="voltar" aria-label="Voltar à abertura"><svg><use href="#arrow"/></svg><span>Voltar à abertura</span></button>
-    <div class="avancar"><span>Próxima cena</span><button class="circulo" id="pular" aria-label="Próxima cena"><svg><use href="#arrow"/></svg></button></div>
+    <button id="voltar" aria-label="Voltar à abertura"><svg aria-hidden="true"><use href="#arrow"/></svg><span>Voltar à abertura</span></button>
+    <div class="avancar"><span>Próxima cena</span><button class="circulo" id="pular" aria-label="Próxima cena"><svg aria-hidden="true"><use href="#arrow"/></svg></button></div>
   </footer>
   <div class="notificacao" role="status" hidden></div>
 </main>
+<dialog id="previa" aria-labelledby="trecho">
+  <article class="folha">
+    <div class="cabecalho-folha">
+      <span>Guia do Futuro <i aria-hidden="true"></i> Prévia</span>
+      <button aria-label="Fechar prévia" id="fechar" autofocus>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>
+      </button>
+    </div>
+    <div class="texto-folha">
+      <p class="fonte">Apocalipse 13, 16–18</p>
+      <h2 id="trecho">O preço de <em>comprar pão</em></h2>
+      <blockquote>
+        <p>Sem a marca não se pode comprar nem vender. Ap 13,16–18 fecha as duas saídas de uma casa. Quem tem reservas não consegue comprar o pão. Quem tem trigo não consegue ganhar a vida vendendo-o.</p>
+        <p>Se a recusa de um adulto tira a comida da boca de uma criança, quanto custa manter a consciência livre?</p>
+      </blockquote>
+      <svg class="trigo" viewBox="0 0 160 32" aria-hidden="true">
+        <defs><g id="espiga"><path d="M1 22H40Q57 23 73 11M45 22Q36 22 33 15Q41 15 45 22ZM53 21Q46 18 44 11Q51 12 53 21ZM61 18Q54 15 55 7Q61 10 61 18ZM68 14Q64 8 67 2Q71 7 68 14ZM72 12Q73 5 79 4Q78 10 72 12ZM43 22Q41 28 31 28Q35 22 43 22ZM53 21Q50 28 42 29Q46 22 53 21ZM61 18Q61 25 52 27Q54 20 61 18ZM68 14Q68 22 61 23Q63 16 68 14ZM72 12Q79 11 79 16Q74 17 72 12Z"/></g></defs>
+        <use href="#espiga"/><use href="#espiga" transform="translate(160 0) scale(-1 1)"/>
+      </svg>
+    </div>
+    <div class="fim-folha">
+      <a class="btn comprar" href="https://pay.cakto.com.br/kdhs3bj_1493444" rel="noreferrer" aria-label="Comprar o Guia do Futuro por R$ 19,90 na Cakto"><svg aria-hidden="true"><use href="#lock"/></svg><span>Comprar por R$ 19,90</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      <a class="aluno" href="https://aluno.cakto.com.br/app/area/guia-do-futuro-vigilia" rel="noreferrer" aria-label="Já comprei, acessar minha leitura na Cakto">Já comprei <svg aria-hidden="true"><use href="#externo"/></svg></a>
+    </div>
+  </article>
+</dialog>
 <noscript>
   <main class="leitura">
     <p class="legenda">Vigília · Apocalipse 1 a 22</p>
