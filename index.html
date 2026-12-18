@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'none'">
+  <meta name="theme-color" content="#0d0c0a">
+  <title>Guia do Futuro | Vigília</title>
+  <meta name="description" content="Entenda os 22 capítulos do Apocalipse. O Guia do Futuro reconta as passagens essenciais em linguagem simples e traz perguntas para a vida de hoje.">
+  <meta property="og:title" content="Guia do Futuro | Vigília">
+  <meta property="og:description" content="O que Jesus disse sobre o fim dos tempos? Uma leitura do Apocalipse para a vida de hoje.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:url" content="https://aigodsend25-commits.github.io/vigilia/">
+  <meta property="og:image" content="https://aigodsend25-commits.github.io/vigilia/midia/ceu.webp">
+  <meta property="og:image:width" content="1672">
+  <meta property="og:image:height" content="941">
+  <meta property="og:image:alt" content="Céu dourado sobre a paisagem sombria do Vigília">
+  <link rel="canonical" href="https://aigodsend25-commits.github.io/vigilia/">
+  <link rel="icon" href="midia/marca.svg">
+  <link rel="preload" as="image" href="midia/ceu.webp" fetchpriority="high">
+  <link rel="stylesheet" href="estilo.css">
+  <script defer src="vigilia.js"></script>
+  <script defer src="cena.js"></script>
+  <noscript><style>#portal{display:none}</style></noscript>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+ <symbol viewBox="0 0 24 24" id="arrow"><path d="M3 12H21M14 5l7 7-7 7"/></symbol>
+ <symbol viewBox="0 0 24 24" id="share"><circle cx="18" cy="5" r="3"/><circle cx="5" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M7.6 10.5l7.8-4M7.6 13.5l7.8 4"/></symbol>
+ <symbol viewBox="0 0 24 24" id="pause"><path stroke-width="3" d="M8 5.4v13.2M16 5.4v13.2"/></symbol>
+ <symbol viewBox="0 0 24 24" id="play"><path fill="currentColor" stroke="none" d="M6 4q0-1 1-.4l13 7.5q1 .9 0 1.8L7 20.4Q6 21 6 20Z"/></symbol>
+ <symbol viewBox="0 0 24 24" id="lock"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></symbol>
+</defs></svg>
+<main id="portal" data-fase="0" aria-label="Vigília, Guia do Futuro">
+  <div class="mundo" aria-hidden="true">
+    <div class="ceu"></div><div class="ar"></div><div class="nuvens"></div><div class="trombeta"></div><div class="filtro"></div>
+    <div class="brilho"></div><div class="chao"></div>
+    <div class="livro"><div class="substituto"><img src="midia/capa.jpg" alt=""></div></div>
+    <canvas id="gl"></canvas>
+  </div>
+  <header>
+    <button id="marca" aria-label="Vigília, voltar à abertura"><img src="midia/marca.svg" alt=""><span>Vigília</span></button>
+    <div class="topo">
+      <button id="som" aria-pressed="false" aria-label="Ativar som">
+        <span class="ondas" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="nome-som">Ativar som</span>
+      </button>
+      <button id="partilhar" aria-label="Compartilhar" title="Compartilhar"><svg><use href="#share"/></svg></button>
+    </div>
+  </header>
+  <section class="entrada cena" aria-labelledby="titulo">
+    <div class="legenda">Guia do Futuro</div>
+    <h1 id="titulo">Você vai<br><em>morrer?</em></h1>
+    <p class="pergunta">E Jesus conhece você?</p>
+    <div class="continuar"><button class="btn" id="seguir">Conhecer o guia <svg><use href="#arrow"/></svg></button></div>
+  </section>
+  <section class="sinais cena" aria-labelledby="chamado" inert>
+    <div class="legenda">Apocalipse 6, 8 e 15</div>
+    <h2 id="chamado">Por que soam<br><em>as trombetas?</em></h2>
+    <p>Guerras, terremotos, pragas. O que as visões de João têm a dizer sobre o nosso tempo?</p>
+    <div class="continuar"><button class="btn" id="ir">Conhecer o guia <svg><use href="#arrow"/></svg></button></div>
+  </section>
+  <section class="oferta cena" aria-labelledby="produto" inert>
+    <div class="legenda">Apocalipse 1 a 22</div>
+    <h2 id="produto">Guia do <em>Futuro</em></h2>
+    <p class="chamada">O que Jesus disse sobre o fim dos tempos?</p>
+    <p class="descricao">Entenda o Apocalipse com um mapa dos 22 capítulos, cenas bíblicas recontadas em linguagem simples e perguntas para aplicar à sua vida.</p>
+    <div class="disponibilidade">
+      <svg aria-hidden="true"><use href="#lock"/></svg>
+      <div><strong>Vendas ainda não abertas</strong><span>Prévia sem compra ou download.</span></div>
+    </div>
+    <nav class="redes" aria-label="Redes oficiais do Vigília">
+      <a href="https://www.instagram.com/vigiliadofuturo/" target="_blank" rel="noopener noreferrer">Instagram <span aria-hidden="true">↗</span></a>
+      <a href="https://www.tiktok.com/@apocalipsevigilia" target="_blank" rel="noopener noreferrer">TikTok <span aria-hidden="true">↗</span></a>
+    </nav>
+  </section>
+  <footer>
+    <div class="trilho" aria-label="Navegação">
+      <button id="pausar" class="circulo" aria-label="Pausar animação" title="Pausar animação"><svg><use href="#pause"/></svg></button>
+      <button class="indice" data-ir="0" aria-label="Abertura" aria-current="step"><span>01</span></button>
+      <div class="tempo"><i></i></div>
+      <button class="indice" data-ir="2" aria-label="As trombetas"><span>02</span></button>
+      <div class="tempo segunda"><i></i></div>
+      <button class="indice" data-ir="1" aria-label="Guia do Futuro"><span>03</span></button>
+    </div>
+    <button id="voltar" aria-label="Voltar à abertura"><svg><use href="#arrow"/></svg><span>Voltar à abertura</span></button>
+    <div class="avancar"><span>Próxima cena</span><button class="circulo" id="pular" aria-label="Próxima cena"><svg><use href="#arrow"/></svg></button></div>
+  </footer>
+  <div class="notificacao" role="status" hidden></div>
+</main>
+<noscript>
+  <main class="leitura">
+    <p class="legenda">Vigília · Apocalipse 1 a 22</p>
+    <h1>Guia do <em>Futuro</em></h1>
+    <p>O que Jesus disse sobre o fim dos tempos? Conheça o Apocalipse com um mapa dos 22 capítulos, cenas recontadas em linguagem simples e perguntas para aplicar à sua vida.</p>
+    <p><strong>Vendas ainda não abertas.</strong> Prévia sem compra ou download.</p>
+  </main>
+</noscript>
+</body></html>
