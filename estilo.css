@@ -409,3 +409,24 @@ header{top:max(env(safe-area-inset-top),clamp(21px,4dvh,69px))}
  .comprar-topo{padding:0 .8em}
  .comprar-topo svg{display:none}
 }
+
+/* Os graves alteram a intensidade dos reflexos sem deslocar o conteúdo. */
+#som{position:relative;isolation:isolate}
+#som .ondas{position:relative;isolation:isolate}
+#som .ondas:after{content:"";position:absolute;inset:-9px -8px;border-radius:100%;border:1px solid #f5cd8590;pointer-events:none;opacity:0}
+#som[aria-pressed=true] .ondas{color:#ffe3a8;filter:drop-shadow(0 0 6px #ffd58088)}
+#som[aria-busy=true] .ondas:after{opacity:.8;border-color:#f5cd85 transparent;animation:afinando 1.1s linear infinite}
+@keyframes afinando{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:no-preference){
+ #som[aria-pressed=false]:not([aria-busy]) .ondas:after{animation:conviteSom 2.25s ease-out .8s 3}
+ @keyframes conviteSom{0%{opacity:0;transform:scale(.59)}24%{opacity:.74}100%{opacity:0;transform:scale(1.2)}}
+ #portal[data-audio=on] .claridade{filter:brightness(calc(1 + var(--som)*.47))}
+ #portal[data-audio=on] .aureola{filter:brightness(calc(1 + var(--som)*.49))}
+}
+
+@media(max-aspect-ratio:9/10),(max-width:650px) and (orientation:portrait){
+ #som:before{content:"";position:absolute;inset:-2px -8px}
+ #som:after{content:"SOM";pointer-events:none;position:absolute;top:calc(50% + 14px);font-size:8px;letter-spacing:.13em;font-weight:750;color:#ffe7b9}
+ #som .ondas{top:-3px}
+ #som[aria-pressed=true]:after{content:""}
+}

@@ -8,8 +8,8 @@
  const limitar=(valor,min,max)=>Math.max(min,Math.min(max,valor));
  const suave=x=>x*x*(3-2*x);
  let pausa=reduzido.matches,t=0,fase=0,ultima=0,tempo=0,oferta=0,anjo=0,relogio;
- let x=0,y=0,px=0,py=0,ultimoToque=-10,energia=0,clima=0;
- let somAtivo=false,somCtx=null,ganho,eco,pan,timerSom;
+ let x=0,y=0,px=0,py=0,ultimoToque=-10,energia=0;
+ let somAtivo=false,somCtx=null,ganho,pan,timerSom;
 
  // A divisão dos anéis é geométrica. A animação é acionada pelo mesmo relógio das cenas.
  const orbe=$('.orbe');
@@ -46,7 +46,7 @@
    portal.classList.toggle('pausa',pausa);
  }
  function trocar(n,manual=true){
-   if(manual&&fase===n){tempo=0;desenhar();return}
+   if(manual&&fase===n){tempo=0;if(somAtivo)acorde(n);desenhar();return}
    const antes=cenas[fase],foco=antes.contains(document.activeElement);
    fase=n;tempo=0;portal.dataset.fase=n;
    antes.inert=true;cenas[fase].inert=false;
@@ -92,8 +92,16 @@
    estilo('balanco',(px*2).toFixed(2)+'deg');
    estilo('angulo',((a?18:6)+2.9*Math.cos(t*.57)+px*13.5).toFixed(2)+'deg');
    estilo('nevoa',(4*Math.sin(t*.21)+px*2.3).toFixed(3)+'%');
-   if(somAtivo&&pan)pan.pan.setTargetAtTime(px*.72,somCtx.currentTime,.18);
-   if(window.vigiliaCena)window.vigiliaCena(t,z,px,py,a,energia,t-ultimoToque);
+   if(somAtivo&&analisador&&somCtx.state==='running'){
+     if(pan.pan)pan.pan.setTargetAtTime(px*.28,somCtx.currentTime,.27);
+     analisador.getByteFrequencyData(frequencias);
+     const grave=(frequencias[1]+frequencias[2]+frequencias[3]+frequencias[4])/900;
+     forte+=((ff?0:grave)-forte)*.18;
+   }else{forte*=.88}
+   estilo('som',forte.toFixed(3));
+   if(window.vigiliaClima)window.vigiliaClima(t,fase,tempo,px,py,ff);
+
+   if(window.vigiliaCena)window.vigiliaCena(t,z,px,py,a,Math.min(1,energia+forte*.4),t-ultimoToque);
    if(!pausa)relogio=requestAnimationFrame(tick);
  }
  function desenhar(){cancelAnimationFrame(relogio);ultima=0;relogio=requestAnimationFrame(tick)}
@@ -147,69 +155,95 @@
    const n=$('.notificacao');n.textContent=s;n.hidden=false;
    clearTimeout(anuncio);anuncio=setTimeout(()=>n.hidden=true,3000);
  }
- // Trilha original de cordas graves com modulação lenta e tema de quatro notas.
- // Só criamos o contexto quando o leitor toca no controle.
+ // Composição original com orquestra de câmara amostrada. A trilha só é transferida quando solicitada.
+ let ativos=[],decodificar,analisador,frequencias,forte=0,sequencia=0,temaFinal;
  function criarSom(){
-   const ctx=somCtx=new AudioContext();
+   const ctx=somCtx=new (window.AudioContext||window.webkitAudioContext)();
    ganho=ctx.createGain();ganho.gain.value=0;
-   const limite=ctx.createDynamicsCompressor();limite.threshold.value=-14;limite.ratio.value=5;
-   ganho.connect(limite);limite.connect(ctx.destination);
-   pan=ctx.createStereoPanner?ctx.createStereoPanner():null;
-   const principal=ctx.createBiquadFilter();principal.type='lowpass';principal.frequency.value=1420;
-   if(pan){principal.connect(pan);pan.connect(ganho)}else principal.connect(ganho);
-   eco=ctx.createGain();eco.gain.value=.75;eco.connect(principal);
-   const atraso=ctx.createDelay(1), retorno=ctx.createGain();
-   atraso.delayTime.value=.67;retorno.gain.value=.26;eco.connect(atraso);atraso.connect(retorno);retorno.connect(atraso);retorno.connect(principal);
-   for(const [i,hz] of [73.416,110,146.832,220,293.665,329.628].entries()){
-     const modulador=ctx.createOscillator(),oscilacao=ctx.createGain(),base=ctx.createGain();
-     const nivel=[.033,.036,.025,.014,.008,.004][i];
-     modulador.frequency.value=.034+.0071*i;oscilacao.gain.value=nivel*.8;
-     modulador.connect(oscilacao);oscilacao.connect(base.gain);modulador.start();
-     base.gain.value=nivel;base.connect(principal);
-     for(const cents of [-2.7,2.7]){
-       const voz=ctx.createOscillator();voz.frequency.value=hz;voz.detune.value=cents;
-       voz.type=i<3?'triangle':'sine';voz.connect(base);voz.start();
-     }
+   pan=ctx.createStereoPanner?ctx.createStereoPanner():ctx.createGain();
+   analisador=ctx.createAnalyser();analisador.fftSize=512;analisador.smoothingTimeConstant=.87;
+   frequencias=new Uint8Array(analisador.frequencyBinCount);
+   pan.connect(ganho);ganho.connect(analisador);analisador.connect(ctx.destination);
+ }
+ function carregarSom(){
+   if(decodificar)return decodificar;
+   decodificar=new Promise((ok,erro)=>{
+     if(window.trilhaVigilia){ok(window.trilhaVigilia);return}
+     const script=document.createElement('script');
+     script.src='orquestra.js?v=20261217c';script.async=true;
+     script.onload=()=>ok(window.trilhaVigilia);
+     script.onerror=()=>erro(new Error('Falha ao carregar a partitura.'));
+     document.head.append(script)
+   }).then(a=>Promise.all(a.map(dados=>{
+     const bytes=Uint8Array.from(atob(dados),letra=>letra.charCodeAt(0));
+     return somCtx.decodeAudioData(bytes.buffer);
+   }))).catch(e=>{decodificar=null;throw e});
+   return decodificar
+ }
+ function terminar(tempo=.46){
+   if(!somCtx)return;
+   const ag=somCtx.currentTime;
+   for(const parte of ativos){
+     parte.vol.gain.cancelScheduledValues(ag);
+     parte.vol.gain.setTargetAtTime(0,ag,tempo*.23);
+     parte.fonte.stop(ag+tempo+.04);
    }
+   ativos=[];
  }
- function acorde(cena){
-   if(!somCtx||somCtx.state!=='running')return;
-   const agora=somCtx.currentTime;
-   if(agora-clima<1.1&&clima>0)return;
-   clima=agora;
-   const notas=[[293.665,440,329.628,220],[146.832,220,293.665,369.99],[110,146.832,174.61,220]][cena];
-   notas.forEach((hz,i)=>{
-     const fonte=somCtx.createOscillator(),env=somCtx.createGain(),inicio=agora+.075+i*(cena===2?.14:.73);
-     fonte.type=cena===2?'triangle':'sine';
-     fonte.frequency.setValueAtTime(hz*.993,inicio);fonte.frequency.exponentialRampToValueAtTime(hz,inicio+.29);
-     env.gain.setValueAtTime(.00001,inicio);env.gain.exponentialRampToValueAtTime(cena===2?.043:.038,inicio+.28);
-     env.gain.exponentialRampToValueAtTime(.00001,inicio+5.2);
-     fonte.connect(env);env.connect(eco);fonte.start(inicio);fonte.stop(inicio+5.3);
-     fonte.onended=()=>{fonte.disconnect();env.disconnect()};
-   });
+ function acorde(indice,defasagem=0){
+   if(!somAtivo||!temaFinal)return;
+   terminar(.69);
+   const cue=temaFinal[indice],ctx=somCtx,ag=ctx.currentTime;
+   const fonte=ctx.createBufferSource(),vol=ctx.createGain(),parte={fonte,vol};
+   fonte.buffer=cue;fonte.connect(vol);vol.connect(pan);
+   const entrada=defasagem>.09?.34:.068;
+   vol.gain.value=0;vol.gain.setValueAtTime(0,ag);vol.gain.linearRampToValueAtTime(1,ag+entrada);
+   fonte.onended=()=>{
+     const k=ativos.indexOf(parte);if(k>=0)ativos.splice(k,1);
+     fonte.disconnect();vol.disconnect();
+     if(k>=0&&somAtivo&&fase===1)acorde(1,1.23);
+   };
+   ativos.push(parte);fonte.start(ag,Math.min(cue.duration-.41,defasagem));
  }
- async function alternarSom(){
-   if(!somCtx)criarSom();
-   clearTimeout(timerSom);
-   const ativo=!somAtivo;
-   if(ativo)await somCtx.resume();
-   somAtivo=ativo;
-   ganho.gain.setTargetAtTime(ativo?.83:0,somCtx.currentTime,ativo?.46:.08);
-   if(ativo)acorde(fase);
-   else timerSom=setTimeout(()=>{if(!somAtivo)somCtx.suspend().catch(()=>{})},480);
-   som.setAttribute('aria-pressed',String(ativo));const label=ativo?'Desativar som':'Ativar som';
-   som.setAttribute('aria-label',label);$('.nome-som').textContent=label;
+ function mostrarSom(ativo){
+   som.setAttribute('aria-pressed',String(ativo));
+   const label=ativo?'Desativar som':'Ativar som';
+   som.setAttribute('aria-label',label);som.title=label;$('.nome-som').textContent=label;
    portal.dataset.audio=ativo?'on':'off';
  }
- som.onclick=()=>alternarSom().catch(()=>avisar('O áudio não está disponível neste navegador.'));
+ function pararSom(){
+   somAtivo=false;sequencia++;mostrarSom(false);terminar(.24);
+   som.removeAttribute('aria-busy');
+   if(!somCtx)return;
+   ganho.gain.setTargetAtTime(0,somCtx.currentTime,.049);
+   timerSom=setTimeout(()=>{if(!somAtivo)somCtx.suspend().catch(()=>{})},365);
+ }
+ async function alternarSom(){
+   clearTimeout(timerSom);
+   if(somAtivo){pararSom();return}
+   if(!somCtx)criarSom();
+   const id=++sequencia;
+   somAtivo=true;mostrarSom(true);som.setAttribute('aria-busy','true');
+   const iniciado=somCtx.resume();
+   let banco;
+   try{[,banco]=await Promise.all([iniciado,carregarSom()])}
+   catch(erro){if(id===sequencia)throw erro;return}
+   if(id!==sequencia||!somAtivo)return;
+   temaFinal=banco;
+   som.removeAttribute('aria-busy');
+   ganho.gain.setTargetAtTime(.87,somCtx.currentTime,.082);
+   acorde(fase,pausa?0:tempo*.001);
+ }
+ som.onclick=()=>alternarSom().catch(()=>{pararSom();avisar('Não foi possível carregar a trilha. Toque para tentar novamente.')});
  $('#partilhar').onclick=async()=>{
    const dados={title:document.title,text:'O que Jesus disse sobre o fim dos tempos? Conheça o Guia do Futuro, da Vigília.'};
    if(/^https?:$/.test(location.protocol)&&!['localhost','127.0.0.1','[::1]'].includes(location.hostname)){
      const u=new URL(location.href);u.search='';u.hash='';dados.url=u.href;
    }
    try{
+     if(!dados.url)dados.url='https://aigodsend25-commits.github.io/vigilia/';
      if(navigator.share)await navigator.share(dados);
-     else{await navigator.clipboard.writeText(dados.url||dados.text);avisar(dados.url?'Link copiado.':'Convite copiado.')}
+     else{await navigator.clipboard.writeText(dados.url||'https://aigodsend25-commits.github.io/vigilia/');avisar(dados.url?'Link copiado.':'Convite copiado.')}
    }catch(e){if(e.name!=='AbortError')avisar('Não foi possível compartilhar agora.')}
  };
 })();
