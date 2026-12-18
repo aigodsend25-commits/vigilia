@@ -11,18 +11,20 @@
   <meta property="og:title" content="Guia do Futuro | Vigília">
   <meta property="og:description" content="O que Jesus disse sobre o fim dos tempos? Uma leitura do Apocalipse para a vida de hoje.">
   <meta property="og:type" content="website">
-  <meta property="og:locale" content="pt_BR">
-  <meta property="og:url" content="https://aigodsend25-commits.github.io/vigilia/">
-  <meta property="og:image" content="https://aigodsend25-commits.github.io/vigilia/midia/ceu.webp">
-  <meta property="og:image:width" content="1672">
-  <meta property="og:image:height" content="941">
-  <meta property="og:image:alt" content="Céu dourado sobre a paisagem sombria do Vigília">
   <link rel="canonical" href="https://aigodsend25-commits.github.io/vigilia/">
+  <meta property="og:url" content="https://aigodsend25-commits.github.io/vigilia/">
+  <meta property="og:image" content="https://aigodsend25-commits.github.io/vigilia/midia/compartilhar.jpg">
+  <meta property="og:image:width" content="720">
+  <meta property="og:image:height" content="720">
+  <meta property="og:image:alt" content="Guia do Futuro, o livro diante do portal de luz">
+  <meta name="twitter:card" content="summary">
+  <meta property="og:locale" content="pt_BR">
   <link rel="icon" href="midia/marca.svg">
   <link rel="preload" as="image" href="midia/ceu.webp" fetchpriority="high">
-  <link rel="stylesheet" href="estilo.css">
-  <script defer src="vigilia.js"></script>
-  <script defer src="cena.js"></script>
+  <link rel="preload" as="image" href="midia/trombeta.webp" fetchpriority="low">
+  <link rel="stylesheet" href="estilo.css?v=20261217b">
+  <script defer src="vigilia.js?v=20261217b"></script>
+  <script defer src="cena.js?v=20261217b"></script>
   <noscript><style>#portal{display:none}</style></noscript>
 </head>
 <body>
@@ -31,18 +33,24 @@
  <symbol viewBox="0 0 24 24" id="share"><circle cx="18" cy="5" r="3"/><circle cx="5" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M7.6 10.5l7.8-4M7.6 13.5l7.8 4"/></symbol>
  <symbol viewBox="0 0 24 24" id="pause"><path stroke-width="3" d="M8 5.4v13.2M16 5.4v13.2"/></symbol>
  <symbol viewBox="0 0 24 24" id="play"><path fill="currentColor" stroke="none" d="M6 4q0-1 1-.4l13 7.5q1 .9 0 1.8L7 20.4Q6 21 6 20Z"/></symbol>
+ <symbol viewBox="0 0 24 24" id="externo"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+ <symbol viewBox="0 0 24 24" id="paginas"><path d="M12 6C9 4 6 4 2 4v15q6-1 10 1.5 4-2.5 10-1.5V4c-4 0-7 0-10 2v14"/></symbol>
  <symbol viewBox="0 0 24 24" id="lock"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></symbol>
 </defs></svg>
-<main id="portal" data-fase="0" aria-label="Vigília, Guia do Futuro">
+<main id="portal" data-fase="0" data-audio="off" aria-label="Vigília, Guia do Futuro">
   <div class="mundo" aria-hidden="true">
     <div class="ceu"></div><div class="ar"></div><div class="nuvens"></div><div class="trombeta"></div><div class="filtro"></div>
-    <div class="brilho"></div><div class="chao"></div>
+    <div class="atmosfera"><div class="nevoa"></div><div class="raio"></div><div class="claridade"></div></div>
+    <div class="brilho"></div>
+    <div class="aureola"><svg class="orbe" viewBox="-300 -300 600 600"></svg></div><div class="chao"></div>
     <div class="livro"><div class="substituto"><img src="midia/capa.jpg" alt=""></div></div>
     <canvas id="gl"></canvas>
   </div>
   <header>
     <button id="marca" aria-label="Vigília, voltar à abertura"><img src="midia/marca.svg" alt=""><span>Vigília</span></button>
     <div class="topo">
+      <a class="aluno" href="https://aluno.cakto.com.br/app/area/guia-do-futuro-vigilia" rel="noreferrer" aria-label="Já comprei, acessar minha leitura na Cakto"><svg aria-hidden="true"><use href="#paginas"/></svg>Já comprei</a>
+      <a class="comprar-topo" rel="noreferrer" aria-label="Comprar o Guia do Futuro por R$ 19,90 na Cakto" href="https://pay.cakto.com.br/kdhs3bj_1493444">Comprar <svg aria-hidden="true"><use href="#externo"/></svg></a>
       <button id="som" aria-pressed="false" aria-label="Ativar som">
         <span class="ondas" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="nome-som">Ativar som</span>
       </button>
@@ -58,17 +66,18 @@
   <section class="sinais cena" aria-labelledby="chamado" inert>
     <div class="legenda">Apocalipse 6, 8 e 15</div>
     <h2 id="chamado">Por que soam<br><em>as trombetas?</em></h2>
-    <p>Guerras, terremotos, pragas. O que as visões de João têm a dizer sobre o nosso tempo?</p>
+    <p>Guerras, terremotos, pragas. O que as visões de João dizem sobre o nosso tempo?</p>
     <div class="continuar"><button class="btn" id="ir">Conhecer o guia <svg><use href="#arrow"/></svg></button></div>
   </section>
   <section class="oferta cena" aria-labelledby="produto" inert>
     <div class="legenda">Apocalipse 1 a 22</div>
     <h2 id="produto">Guia do <em>Futuro</em></h2>
     <p class="chamada">O que Jesus disse sobre o fim dos tempos?</p>
-    <p class="descricao">Entenda o Apocalipse com um mapa dos 22 capítulos, cenas bíblicas recontadas em linguagem simples e perguntas para aplicar à sua vida.</p>
-    <div class="disponibilidade">
-      <svg aria-hidden="true"><use href="#lock"/></svg>
-      <div><strong>Vendas ainda não abertas</strong><span>Prévia sem compra ou download.</span></div>
+    <p class="descricao">Descubra os 22 capítulos do Apocalipse com um mapa de leitura, cenas recontadas em linguagem simples e perguntas para o seu dia a dia.</p>
+    <div class="compra">
+
+      <a class="btn comprar" href="https://pay.cakto.com.br/kdhs3bj_1493444" rel="noreferrer" aria-describedby="acesso"><svg aria-hidden="true"><use href="#lock"/></svg><span>Comprar por R$ 19,90</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      <p class="acesso" id="acesso">Pagamento único. Após a aprovação, a Cakto envia o acesso à leitura online para o e-mail da compra.</p>
     </div>
     <nav class="redes" aria-label="Redes oficiais do Vigília">
       <a href="https://www.instagram.com/vigiliadofuturo/" target="_blank" rel="noopener noreferrer">Instagram <span aria-hidden="true">↗</span></a>
@@ -76,13 +85,13 @@
     </nav>
   </section>
   <footer>
-    <div class="trilho" aria-label="Navegação">
+    <div class="trilho" role="group" aria-label="Navegação">
       <button id="pausar" class="circulo" aria-label="Pausar animação" title="Pausar animação"><svg><use href="#pause"/></svg></button>
       <button class="indice" data-ir="0" aria-label="Abertura" aria-current="step"><span>01</span></button>
       <div class="tempo"><i></i></div>
-      <button class="indice" data-ir="2" aria-label="As trombetas"><span>02</span></button>
+      <button class="indice" data-ir="2" aria-label="Cena 2, as trombetas"><span>02</span></button>
       <div class="tempo segunda"><i></i></div>
-      <button class="indice" data-ir="1" aria-label="Guia do Futuro"><span>03</span></button>
+      <button class="indice" data-ir="1" aria-label="Cena 3, guia e compra"><span>03</span></button>
     </div>
     <button id="voltar" aria-label="Voltar à abertura"><svg><use href="#arrow"/></svg><span>Voltar à abertura</span></button>
     <div class="avancar"><span>Próxima cena</span><button class="circulo" id="pular" aria-label="Próxima cena"><svg><use href="#arrow"/></svg></button></div>
@@ -94,7 +103,10 @@
     <p class="legenda">Vigília · Apocalipse 1 a 22</p>
     <h1>Guia do <em>Futuro</em></h1>
     <p>O que Jesus disse sobre o fim dos tempos? Conheça o Apocalipse com um mapa dos 22 capítulos, cenas recontadas em linguagem simples e perguntas para aplicar à sua vida.</p>
-    <p><strong>Vendas ainda não abertas.</strong> Prévia sem compra ou download.</p>
+    <p class="preco" id="preco-ns"><b>R$ 19,90</b> <span>· pagamento único</span></p>
+    <a class="btn comprar" href="https://pay.cakto.com.br/kdhs3bj_1493444" rel="noreferrer" aria-describedby="preco-ns acesso-ns">Comprar o Guia do Futuro <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    <p class="acesso" id="acesso-ns">Após a aprovação, a Cakto envia o acesso à leitura online para o e-mail da compra.</p>
+    <a class="aluno" href="https://aluno.cakto.com.br/app/area/guia-do-futuro-vigilia" rel="noreferrer" aria-label="Já comprei, acessar minha leitura na Cakto"><svg aria-hidden="true"><use href="#paginas"/></svg>Já comprei</a>
   </main>
 </noscript>
 </body></html>

@@ -1,11 +1,9 @@
 # Vigília · Guia do Futuro
 
-Prévia pública do projeto. São três cenas sobre o Apocalipse, com navegação manual, movimento reduzido, capa em 3D quando disponível e som ambiente sintetizado no navegador somente sob demanda.
+[Visitar o portal](https://aigodsend25-commits.github.io/vigilia/) · [Comprar na Cakto](https://pay.cakto.com.br/kdhs3bj_1493444) · [Acessar minha leitura](https://aluno.cakto.com.br/app/area/guia-do-futuro-vigilia)
 
-O guia ainda não está à venda. Este repositório não oferece checkout, cadastro, pagamento, livro em PDF, vídeos ou coleta de dados pelo site.
+Uma leitura do Apocalipse para a vida de hoje, com mapa dos 22 capítulos. Após a aprovação da compra, a Cakto envia o acesso à leitura online para o e-mail usado no pedido.
 
-## Hospedagem
+O portal funciona no GitHub Pages. São três cenas com reprodução automática, navegação por toque e teclado, som opcional, iluminação interativa e livro em Three.js. Para ver a versão estática, basta abrir o site com movimento reduzido ou JavaScript desativado.
 
-O site é estático e não tem etapa de compilação. Para GitHub Pages, publique a raiz do repositório, incluindo `.nojekyll`. Os caminhos são relativos e funcionam tanto na raiz de um domínio quanto no subcaminho de um repositório.
-
-Créditos e licenças de terceiros: [CREDITOS.md](CREDITOS.md).
+A compra e a leitura são externas. O site público contém somente a vitrine e os [créditos](CREDITOS.md).
