@@ -8,4 +8,6 @@ A direção de arte, o texto e as ilustrações do projeto Vigília compõem a a
 
 ## O Sopro e a Cidade
 
-Composição instrumental em três movimentos para a apresentação do guia, com gravações de instrumentos da [Versilian Studios Chamber Orchestra 2 Community Edition](https://github.com/sgossner/VSCO-2-CE), disponibilizadas em [CC0](https://creativecommons.org/publicdomain/zero/1.0/). O desenho sonoro combina metais, cordas, harpa, percussão e efeitos sintetizados. O botão de som carrega a música e a luz reage à intensidade dos graves.
+Composição instrumental em três movimentos para a apresentação do guia, com gravações de instrumentos da [Versilian Studios Chamber Orchestra 2 Community Edition](https://github.com/sgossner/VSCO-2-CE), disponibilizadas em [CC0](https://creativecommons.org/publicdomain/zero/1.0/). O desenho sonoro combina metais, cordas, harpa, percussão e efeitos sintetizados. A música começa automaticamente quando autorizada pelo navegador. A luz reage à intensidade dos graves.
+
+A [arte de compartilhamento](midia/vigilia-rio.jpg) é uma ilustração do Rio de Janeiro criada para a Vigília. Cakto e Pix indicam a plataforma de compra e um meio de pagamento disponível.

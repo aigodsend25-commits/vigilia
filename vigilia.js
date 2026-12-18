@@ -9,6 +9,7 @@
  const suave=x=>x*x*(3-2*x);
  let pausa=reduzido.matches,t=0,fase=0,ultima=0,tempo=0,oferta=0,anjo=0,relogio;
  let x=0,y=0,px=0,py=0,ultimoToque=-10,energia=0;
+ let revelar=0,pausaDoSom=false,autoPendente=true;
  let somAtivo=false,somCtx=null,ganho,pan,timerSom;
 
  // A divisão dos anéis é geométrica. A animação é acionada pelo mesmo relógio das cenas.
@@ -46,6 +47,7 @@
    portal.classList.toggle('pausa',pausa);
  }
  function trocar(n,manual=true){
+   if(fase!==n||manual)revelar=0;
    if(manual&&fase===n){tempo=0;if(somAtivo)acorde(n);desenhar();return}
    const antes=cenas[fase],foco=antes.contains(document.activeElement);
    fase=n;tempo=0;portal.dataset.fase=n;
@@ -66,6 +68,7 @@
    const dt=pausa?0:passo/1000;
    if(!pausa){
      t+=dt;
+     if(fase===1)revelar+=dt;
      const f=1-Math.exp(-6.4*dt);
      px+=(x-px)*f;py+=(y-py)*f;
      energia*=Math.exp(-dt*2);
@@ -84,7 +87,9 @@
    const prog=fase===1?1:limitar(tempo/duracao[fase],0,1);
    estilo('progresso',fase===0?prog.toFixed(4):1);
    estilo('progresso2',fase===0?0:prog.toFixed(4));
-   estilo('zoom',(1.057+.026*(1-Math.cos(t*.31))+.075*z).toFixed(4));
+   const toma=ff?0:suave(limitar(tempo/8500,0,1));
+   const avanco=ff?0:.047*Math.exp(-Math.pow((tempo-3560)/910,2));
+   estilo('zoom',(1.041+.114*toma+avanco+.103*z).toFixed(4));
    estilo('camx',(-px*18).toFixed(2)+'px');estilo('camy',(-py*14).toFixed(2)+'px');
    estilo('tx',(px*34).toFixed(2)+'px');estilo('ty',(py*29).toFixed(2)+'px');
    estilo('pulso',(.48+.27*Math.sin(t*.9)+.16*Math.sin(t*.42)+.27*energia).toFixed(3));
@@ -101,7 +106,7 @@
    estilo('som',forte.toFixed(3));
    if(window.vigiliaClima)window.vigiliaClima(t,fase,tempo,px,py,ff);
 
-   if(window.vigiliaCena)window.vigiliaCena(t,z,px,py,a,Math.min(1,energia+forte*.4),t-ultimoToque);
+   if(window.vigiliaCena)window.vigiliaCena(t,z,px,py,a,Math.min(1,energia+forte*.4),t-ultimoToque,ff?10:revelar,ff?0:forte);
    if(!pausa)relogio=requestAnimationFrame(tick);
  }
  function desenhar(){cancelAnimationFrame(relogio);ultima=0;relogio=requestAnimationFrame(tick)}
@@ -121,7 +126,8 @@
      cancelAnimationFrame(relogio);
      if(somCtx)somCtx.suspend().catch(()=>{});
    }else{
-     if(somCtx&&somAtivo)somCtx.resume().catch(()=>{});
+     if(somCtx&&somAtivo&&!pausaDoSom)somCtx.resume().catch(()=>{});
+     if(autoPendente)automatico();
      desenhar();
    }
  });
@@ -129,7 +135,15 @@
  $('#pular').onclick=()=>trocar(fase===0?2:1);
  $('#marca').onclick=$('#voltar').onclick=()=>trocar(0);
  document.querySelectorAll('[data-ir]').forEach(b=>b.onclick=()=>trocar(Number(b.dataset.ir)));
- animar.onclick=()=>{pausa=!pausa;atualizarBotoes();desenhar()};
+ animar.onclick=()=>{
+   pausa=!pausa;
+   pausaDoSom=pausa&&somAtivo;
+   if(somCtx&&somAtivo){
+     if(pausaDoSom)somCtx.suspend().catch(()=>{});
+     else somCtx.resume().catch(()=>pararSom());
+   }
+   atualizarBotoes();desenhar();
+ };
  reduzido.addEventListener('change',()=>{
    pausa=reduzido.matches;
    if(pausa){x=y=px=py=energia=0}
@@ -155,7 +169,7 @@
    const n=$('.notificacao');n.textContent=s;n.hidden=false;
    clearTimeout(anuncio);anuncio=setTimeout(()=>n.hidden=true,3000);
  }
- // Composição original com orquestra de câmara amostrada. A trilha só é transferida quando solicitada.
+ // Composição original com orquestra de câmara amostrada. A trilha é carregada quando o áudio pode tocar.
  let ativos=[],decodificar,analisador,frequencias,forte=0,sequencia=0,temaFinal;
  function criarSom(){
    const ctx=somCtx=new (window.AudioContext||window.webkitAudioContext)();
@@ -170,7 +184,7 @@
    decodificar=new Promise((ok,erro)=>{
      if(window.trilhaVigilia){ok(window.trilhaVigilia);return}
      const script=document.createElement('script');
-     script.src='orquestra.js?v=20261217c';script.async=true;
+     script.src='orquestra.js?v=20261217d';script.async=true;
      script.onload=()=>ok(window.trilhaVigilia);
      script.onerror=()=>erro(new Error('Falha ao carregar a partitura.'));
      document.head.append(script)
@@ -212,31 +226,65 @@
    portal.dataset.audio=ativo?'on':'off';
  }
  function pararSom(){
-   somAtivo=false;sequencia++;mostrarSom(false);terminar(.24);
+   somAtivo=false;pausaDoSom=false;sequencia++;mostrarSom(false);terminar(.24);
    som.removeAttribute('aria-busy');
    if(!somCtx)return;
    ganho.gain.setTargetAtTime(0,somCtx.currentTime,.049);
    timerSom=setTimeout(()=>{if(!somAtivo)somCtx.suspend().catch(()=>{})},365);
  }
- async function alternarSom(){
+ async function alternarSom(auto=false){
    clearTimeout(timerSom);
    if(somAtivo){pararSom();return}
    if(!somCtx)criarSom();
    const id=++sequencia;
    somAtivo=true;mostrarSom(true);som.setAttribute('aria-busy','true');
-   const iniciado=somCtx.resume();
+   const iniciado=somCtx.state==='running'?Promise.resolve():somCtx.resume();
    let banco;
    try{[,banco]=await Promise.all([iniciado,carregarSom()])}
    catch(erro){if(id===sequencia)throw erro;return}
    if(id!==sequencia||!somAtivo)return;
    temaFinal=banco;
    som.removeAttribute('aria-busy');
-   ganho.gain.setTargetAtTime(.87,somCtx.currentTime,.082);
-   acorde(fase,pausa?0:tempo*.001);
+   ganho.gain.cancelScheduledValues(somCtx.currentTime);
+   ganho.gain.setTargetAtTime(.91,somCtx.currentTime,auto?.23:.12);
+   acorde(fase,pausa?0:(fase===1&&revelar<1.7?revelar:tempo*.001));
+   if(document.hidden||pausaDoSom)somCtx.suspend().catch(()=>{});
  }
- som.onclick=()=>alternarSom().catch(()=>{pararSom();avisar('Não foi possível carregar a trilha. Toque para tentar novamente.')});
+ function guardarSilencio(m){
+   try{if(m)sessionStorage.setItem('vigilia.silencio','1');else sessionStorage.removeItem('vigilia.silencio')}catch{}
+ }
+ function automatico(){
+   if(!autoPendente||document.hidden)return;
+   autoPendente=false;
+   try{if(sessionStorage.getItem('vigilia.silencio'))return}catch{}
+   const chave=sequencia;
+   const bloqueado=()=>{if(chave===sequencia&&!somAtivo)portal.classList.add('convidar')};
+   if(reduzido.matches||pausa||navigator.connection?.saveData){bloqueado();return}
+   // O estado real do AudioContext decide se há permissão. Nenhum toque fora do botão ativa o som.
+   try{
+     criarSom();
+     const pronto=()=>{
+       if(somCtx.state!=='running'||document.hidden||chave!==sequencia||pausa||somAtivo||expirou)return;
+       portal.classList.remove('convidar');
+       alternarSom(true).catch(()=>{pararSom();portal.classList.add('convidar')});
+     };
+     let expirou=false;
+     if(somCtx.state==='running')pronto();
+     else {
+       somCtx.resume().then(pronto,bloqueado);
+       setTimeout(()=>{expirou=true;bloqueado()},420);
+     }
+   }catch{bloqueado()}
+ }
+ som.onclick=()=>{
+   portal.classList.remove('convidar');
+   autoPendente=false;
+   guardarSilencio(somAtivo);
+   alternarSom().catch(()=>{pararSom();avisar('Não foi possível carregar a trilha. Toque para tentar novamente.')});
+ };
+ automatico();
  $('#partilhar').onclick=async()=>{
-   const dados={title:document.title,text:'O que Jesus disse sobre o fim dos tempos? Conheça o Guia do Futuro, da Vigília.'};
+   const dados={title:$('meta[property="og:title"]').content,text:'Dos sete selos à Nova Jerusalém. Abra com som e conheça o Guia do Futuro.'};
    if(/^https?:$/.test(location.protocol)&&!['localhost','127.0.0.1','[::1]'].includes(location.hostname)){
      const u=new URL(location.href);u.search='';u.hash='';dados.url=u.href;
    }

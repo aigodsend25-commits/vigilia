@@ -430,3 +430,25 @@ header{top:max(env(safe-area-inset-top),clamp(21px,4dvh,69px))}
  #som .ondas{top:-3px}
  #som[aria-pressed=true]:after{content:""}
 }
+
+/* Fica disponível mesmo se o navegador bloquear a reprodução sonora. */
+@media (max-aspect-ratio:9/10), (max-width:650px) and (orientation:portrait){
+ #portal.convidar[data-fase="0"] #som[aria-pressed=false] .nome-som{
+   display:flex;align-items:center;position:absolute;top:calc(100% + 7px);right:-6px;
+   width:max-content;height:36px;padding:0 13px;font-size:12px;font-weight:690;
+   background:#110e0abd;border:1px solid #f8ddb980;border-radius:22px;color:#fff7da;
+   box-shadow:0 2px 18px #0003;backdrop-filter:blur(10px);
+ }
+ #portal.convidar[data-fase="0"] #som:after{content:""}
+ #portal.convidar #som .nome-som:before{content:'';margin-right:9px;border:5px solid transparent;border-left:7px solid #ffda9e;border-right:0}
+}
+@media(prefers-reduced-motion:no-preference){
+ #portal.convidar .nome-som{animation:surgeSom .55s ease-out both}
+ @keyframes surgeSom{from{opacity:0;translate:0 -4px}to{opacity:1;translate:0 0}}
+}
+@media(max-width:445px) and (orientation:portrait){
+ /* O botão de compartilhar fica na mesma altura do rodapé em telas estreitas. */
+ header{z-index:5}
+ footer{pointer-events:none}
+ footer button{pointer-events:auto}
+}
